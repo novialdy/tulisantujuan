@@ -144,3 +144,57 @@ figcaption {
     border-radius: 12px;
   }
 }
+/* Warna saat Mode Gelap aktif */
+[data-theme="dark"] {
+  --bg: #121316;
+  --surface: #1b1d22;
+  --text: #e6e8eb;
+  --muted: #9aa0a6;
+  --accent: #52b788;
+  --border: #2c303a;
+  --highlight: #2a332e;
+}
+
+/* Transisi halus saat ganti tema */
+body,
+.article,
+.callout {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Tombol Toggle Tema */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Agar gambar flowchart tidak terlalu silau di mode gelap */
+[data-theme="dark"] .figure img {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 640px) {
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
